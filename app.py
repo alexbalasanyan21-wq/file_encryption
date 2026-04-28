@@ -2,7 +2,7 @@ import io
 import os
 from flask import Flask, render_template, request, send_file, abort
 
-app = Flask(name)
+app = Flask(__name__)
 
 # Քո գաղտնի բանալին
 KEY = 129
@@ -53,7 +53,7 @@ def decrypt():
         mimetype='application/octet-stream'
     )
 
-if name == "main":
+if __name__ == "__main__":
     # Render-ի համար պարտադիր է այս հատվածը
     port = int(os.environ.get("PORT", 5000))
     app.run(host='0.0.0.0', port=port)
